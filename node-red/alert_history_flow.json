@@ -28,8 +28,8 @@
         "topic": "",
         "payload": "{     \"refrigerator\": 150,     \"television\": 100,     \"washing_machine\": 800,     \"air_conditioner\": 1200,     \"total_power\": 2250 }",
         "payloadType": "json",
-        "x": 200,
-        "y": 540,
+        "x": 660,
+        "y": 920,
         "wires": [
             [
                 "736d93120add8e2e"
@@ -48,8 +48,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 470,
-        "y": 540,
+        "x": 930,
+        "y": 920,
         "wires": [
             [
                 "ab2b09965ea4e050",
@@ -67,7 +67,7 @@
         "type": "debug",
         "z": "f82c446a524cea29",
         "name": "Energy Debug",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -75,8 +75,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 680,
-        "y": 540,
+        "x": 1140,
+        "y": 920,
         "wires": []
     },
     {
@@ -100,8 +100,8 @@
         "topic": "",
         "payload": "{     \"refrigerator\": 100,     \"television\": 80,     \"washing_machine\": 400,     \"air_conditioner\": 900,     \"total_power\": 1480 }",
         "payloadType": "json",
-        "x": 190,
-        "y": 620,
+        "x": 650,
+        "y": 1000,
         "wires": [
             [
                 "736d93120add8e2e"
@@ -129,31 +129,11 @@
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 190,
-        "y": 720,
+        "x": 370,
+        "y": 820,
         "wires": [
             [
-                "b1db45d39e5658c4"
-            ]
-        ]
-    },
-    {
-        "id": "b1db45d39e5658c4",
-        "type": "function",
-        "z": "f82c446a524cea29",
-        "name": "Generate Energy Data",
-        "func": "let refrigerator = Math.floor(Math.random() * 101) + 100;\nlet television = Math.floor(Math.random() * 101) + 50;\nlet washing_machine = Math.floor(Math.random() * 601) + 200;\nlet air_conditioner = Math.floor(Math.random() * 801) + 700;\n\nlet total_power = refrigerator + television\n                + washing_machine + air_conditioner;\n\nmsg.payload = {\n    timestamp: new Date().toISOString(),\n    refrigerator: refrigerator,\n    television: television,\n    washing_machine: washing_machine,\n    air_conditioner: air_conditioner,\n    total_power: total_power\n};\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 440,
-        "y": 720,
-        "wires": [
-            [
-                "736d93120add8e2e"
+                "5378dd4b9a5ab18b"
             ]
         ]
     },
@@ -178,8 +158,8 @@
         "topic": "",
         "payload": "1800",
         "payloadType": "num",
-        "x": 220,
-        "y": 820,
+        "x": 680,
+        "y": 1200,
         "wires": [
             [
                 "def51b4f99d1c333"
@@ -198,8 +178,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 510,
-        "y": 820,
+        "x": 970,
+        "y": 1200,
         "wires": [
             [
                 "ab2b09965ea4e050"
@@ -226,8 +206,8 @@
         "className": "",
         "value": "payload.status",
         "valueType": "msg",
-        "x": 720,
-        "y": 260,
+        "x": 1180,
+        "y": 640,
         "wires": []
     },
     {
@@ -250,8 +230,8 @@
         "className": "",
         "value": "payload.total_power",
         "valueType": "msg",
-        "x": 720,
-        "y": 320,
+        "x": 1180,
+        "y": 700,
         "wires": []
     },
     {
@@ -274,8 +254,8 @@
         "className": "",
         "value": "payload.alert",
         "valueType": "msg",
-        "x": 740,
-        "y": 440,
+        "x": 1200,
+        "y": 820,
         "wires": []
     },
     {
@@ -298,8 +278,8 @@
         "className": "",
         "value": "payload.threshold",
         "valueType": "msg",
-        "x": 730,
-        "y": 380,
+        "x": 1190,
+        "y": 760,
         "wires": []
     },
     {
@@ -329,8 +309,8 @@
         "iconPosition": "left",
         "iconInnerPosition": "inside",
         "spinner": "default",
-        "x": 210,
-        "y": 880,
+        "x": 670,
+        "y": 1260,
         "wires": [
             [
                 "def51b4f99d1c333"
@@ -349,8 +329,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 750,
-        "y": 600,
+        "x": 1210,
+        "y": 980,
         "wires": [
             [
                 "956b30713bed0a4f"
@@ -378,8 +358,8 @@
         "raw": false,
         "className": "",
         "name": "Energy Alert",
-        "x": 990,
-        "y": 600,
+        "x": 1450,
+        "y": 980,
         "wires": [
             []
         ]
@@ -389,15 +369,15 @@
         "type": "function",
         "z": "f82c446a524cea29",
         "name": "Store Energy History",
-        "func": "let history = flow.get(\"energyHistory\") || [];\n\nlet record = {\n    timestamp: new Date(\n        msg.payload.timestamp || Date.now()\n    ).toLocaleString(\"en-MY\", {\n        timeZone: \"Asia/Kuala_Lumpur\"\n    }),\n    refrigerator: msg.payload.refrigerator,\n    television: msg.payload.television,\n    washing_machine: msg.payload.washing_machine,\n    air_conditioner: msg.payload.air_conditioner,\n    total_power: msg.payload.total_power,\n    threshold: msg.payload.threshold,\n    status: msg.payload.status\n};\n\nhistory.unshift(record);\n\nif (history.length > 100) {\n    history = history.slice(0, 100);\n}\n\nflow.set(\"energyHistory\", history);\n\nmsg.payload = history;\n\nreturn msg;",
+        "func": "let history = flow.get(\"energyHistory\") || [];\n\n// Remove old invalid records\nhistory = history.filter(record =>\n    Number.isFinite(record.total_power)\n);\n\n// Prevent invalid readings from being stored\nif (!Number.isFinite(msg.payload.total_power)) {\n    return null;\n}\n\n// Create a new history record\nlet record = {\n    timestamp: new Date(\n        msg.payload.timestamp || Date.now()\n    ).toLocaleString(\"en-MY\", {\n        timeZone: \"Asia/Kuala_Lumpur\"\n    }),\n    refrigerator: msg.payload.refrigerator,\n    television: msg.payload.television,\n    washing_machine: msg.payload.washing_machine,\n    air_conditioner: msg.payload.air_conditioner,\n    total_power: msg.payload.total_power,\n    threshold: msg.payload.threshold,\n    status: msg.payload.status\n};\n\n// Add the latest record\nhistory.unshift(record);\n\n// Keep only the latest 100 records\nif (history.length > 100) {\n    history = history.slice(0, 100);\n}\n\n// Save and display history\nflow.set(\"energyHistory\", history);\n\nmsg.payload = history;\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 760,
-        "y": 660,
+        "x": 1220,
+        "y": 1040,
         "wires": [
             [
                 "71acee5c765ba67c",
@@ -410,7 +390,7 @@
         "type": "debug",
         "z": "f82c446a524cea29",
         "name": "Energy History Debug",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -418,8 +398,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1020,
-        "y": 660,
+        "x": 1480,
+        "y": 1040,
         "wires": []
     },
     {
@@ -477,8 +457,8 @@
         "action": "replace",
         "uniqueKey": "",
         "className": "",
-        "x": 1040,
-        "y": 720,
+        "x": 1500,
+        "y": 1100,
         "wires": [
             []
         ]
@@ -514,8 +494,8 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 200,
-        "y": 980,
+        "x": 660,
+        "y": 1360,
         "wires": [
             [
                 "793ce0c9955562ea"
@@ -534,8 +514,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 420,
-        "y": 980,
+        "x": 880,
+        "y": 1360,
         "wires": [
             [
                 "d4e89f14311a77c1",
@@ -548,7 +528,7 @@
         "type": "debug",
         "z": "f82c446a524cea29",
         "name": "CSV Debug",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -556,8 +536,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 650,
-        "y": 980,
+        "x": 1110,
+        "y": 1360,
         "wires": []
     },
     {
@@ -572,17 +552,61 @@
         "width": 0,
         "height": 0,
         "head": "",
-        "format": "<script>\nexport default {\n    watch: {\n        msg: function () {\n            if (!this.msg ||\n                typeof this.msg.payload !== \"string\") {\n                return;\n            }\n\n            const blob = new Blob(\n                [this.msg.payload],\n                { type: \"text/csv;charset=utf-8;\" }\n            );\n\n            const url = URL.createObjectURL(blob);\n            const link = document.createElement(\"a\");\n\n            link.href = url;\n            link.download = this.msg.filename\n                || \"energy_history.csv\";\n\n            document.body.appendChild(link);\n            link.click();\n            document.body.removeChild(link);\n\n            setTimeout(() => {\n                URL.revokeObjectURL(url);\n            }, 1000);\n        }\n    }\n}\n</script>",
+        "format": "<script>\nexport default {\n    mounted() {\n        this.$socket.on(\n            \"msg-input:\" + this.id,\n            this.downloadCSV\n        );\n    },\n\n    unmounted() {\n        this.$socket.off(\n            \"msg-input:\" + this.id,\n            this.downloadCSV\n        );\n    },\n\n    methods: {\n        downloadCSV(msg) {\n            if (!msg ||\n                typeof msg.payload !== \"string\") {\n                return;\n            }\n\n            const blob = new Blob(\n                [msg.payload],\n                { type: \"text/csv;charset=utf-8;\" }\n            );\n\n            const url = URL.createObjectURL(blob);\n            const link = document.createElement(\"a\");\n\n            link.href = url;\n            link.download = msg.filename\n                || \"energy_history.csv\";\n\n            document.body.appendChild(link);\n            link.click();\n            document.body.removeChild(link);\n\n            setTimeout(() => {\n                URL.revokeObjectURL(url);\n            }, 1000);\n        }\n    }\n}\n</script>",
         "noerr": 0,
         "storeOutMessages": true,
         "passthru": true,
         "resendOnRefresh": true,
         "templateScope": "widget:ui",
         "className": "",
-        "x": 660,
-        "y": 1060,
+        "x": 1120,
+        "y": 1440,
         "wires": [
             []
+        ]
+    },
+    {
+        "id": "5378dd4b9a5ab18b",
+        "type": "http request",
+        "z": "f82c446a524cea29",
+        "name": "Fetch Energy API",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8000/api/analysis",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 590,
+        "y": 820,
+        "wires": [
+            [
+                "3a71d63e60c4ba94"
+            ]
+        ]
+    },
+    {
+        "id": "3a71d63e60c4ba94",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "format API Data",
+        "func": "// Receive analysed data from Python API\nlet data = msg.payload;\n\n// Check whether the API response is valid\nif (msg.statusCode !== 200 || !data ||\n    !data.raw_readings_w || !data.summary ||\n    !Number.isFinite(data.summary.total_power_w)) {\n    node.warn(\"Unable to receive valid energy data\");\n    return null;\n}\n\n// Convert API data into the existing format\nmsg.payload = {\n    timestamp: data.timestamp,\n    refrigerator: data.raw_readings_w.refrigerator,\n    television: data.raw_readings_w.television,\n    washing_machine: data.raw_readings_w.washing_machine,\n    air_conditioner: data.raw_readings_w.air_conditioner,\n    total_power: data.summary.total_power_w\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 820,
+        "wires": [
+            [
+                "736d93120add8e2e"
+            ]
         ]
     },
     {
@@ -696,7 +720,7 @@
         }
     },
     {
-        "id": "7b0944313cd76ba7",
+        "id": "995876f249fc6152",
         "type": "global-config",
         "env": [],
         "modules": {
