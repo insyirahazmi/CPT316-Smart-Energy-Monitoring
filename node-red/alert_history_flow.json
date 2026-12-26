@@ -1,0 +1,730 @@
+[
+    {
+        "id": "f82c446a524cea29",
+        "type": "tab",
+        "label": "CPT316: Alert and History Management",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "1d7c1754378dfe72",
+        "type": "inject",
+        "z": "f82c446a524cea29",
+        "name": "Test Energy Data",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{     \"refrigerator\": 150,     \"television\": 100,     \"washing_machine\": 800,     \"air_conditioner\": 1200,     \"total_power\": 2250 }",
+        "payloadType": "json",
+        "x": 660,
+        "y": 920,
+        "wires": [
+            [
+                "736d93120add8e2e"
+            ]
+        ]
+    },
+    {
+        "id": "736d93120add8e2e",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "Check Energy Threshold",
+        "func": "let power = msg.payload.total_power;\nlet threshold = flow.get(\"energyThreshold\") ?? 2000;\n\nif (power > threshold) {\n    msg.payload.status = \"High\";\n    msg.payload.alert = \"Warning: High energy consumption!\";\n} else {\n    msg.payload.status = \"Normal\";\n    msg.payload.alert = \"Energy consumption is normal.\";\n}\n\nmsg.payload.threshold = threshold;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 930,
+        "y": 920,
+        "wires": [
+            [
+                "ab2b09965ea4e050",
+                "8e195e67a7fe85dd",
+                "51addcd0e3bc92d3",
+                "4cf2458d86e4e23a",
+                "5b8766ae6fd1aace",
+                "5a8355739f16c294",
+                "261f73fe3be3be0f"
+            ]
+        ]
+    },
+    {
+        "id": "ab2b09965ea4e050",
+        "type": "debug",
+        "z": "f82c446a524cea29",
+        "name": "Energy Debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1140,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "de3a73f51c5ee63a",
+        "type": "inject",
+        "z": "f82c446a524cea29",
+        "name": "Test Normal Energy",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{     \"refrigerator\": 100,     \"television\": 80,     \"washing_machine\": 400,     \"air_conditioner\": 900,     \"total_power\": 1480 }",
+        "payloadType": "json",
+        "x": 650,
+        "y": 1000,
+        "wires": [
+            [
+                "736d93120add8e2e"
+            ]
+        ]
+    },
+    {
+        "id": "07ad795fc3657fcc",
+        "type": "inject",
+        "z": "f82c446a524cea29",
+        "name": "Auto Energy Data",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 370,
+        "y": 820,
+        "wires": [
+            [
+                "5378dd4b9a5ab18b"
+            ]
+        ]
+    },
+    {
+        "id": "583c9e7fa46c7e5c",
+        "type": "inject",
+        "z": "f82c446a524cea29",
+        "name": "Set Energy Threshold",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1800",
+        "payloadType": "num",
+        "x": 680,
+        "y": 1200,
+        "wires": [
+            [
+                "def51b4f99d1c333"
+            ]
+        ]
+    },
+    {
+        "id": "def51b4f99d1c333",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "Update Energy Threshold",
+        "func": "let threshold = Number(msg.payload);\n\nif (!Number.isFinite(threshold) || threshold <= 0) {\n    node.warn(\"Invalid energy threshold.\");\n    return null;\n}\n\nflow.set(\"energyThreshold\", threshold);\n\nmsg.payload = \"Energy threshold updated to \"\n    + threshold + \" W\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 1200,
+        "wires": [
+            [
+                "ab2b09965ea4e050"
+            ]
+        ]
+    },
+    {
+        "id": "8e195e67a7fe85dd",
+        "type": "ui-text",
+        "z": "f82c446a524cea29",
+        "group": "ef208181398baea2",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Energy Consumption Status",
+        "label": "Consumption Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.status",
+        "valueType": "msg",
+        "x": 1180,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "51addcd0e3bc92d3",
+        "type": "ui-text",
+        "z": "f82c446a524cea29",
+        "group": "ef208181398baea2",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Current Power",
+        "label": "Current Power (W)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.total_power",
+        "valueType": "msg",
+        "x": 1180,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "5b8766ae6fd1aace",
+        "type": "ui-text",
+        "z": "f82c446a524cea29",
+        "group": "ef208181398baea2",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "Energy Warning",
+        "label": "Alert Message",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload.alert",
+        "valueType": "msg",
+        "x": 1200,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "4cf2458d86e4e23a",
+        "type": "ui-text",
+        "z": "f82c446a524cea29",
+        "group": "ef208181398baea2",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Current Threshold",
+        "label": "Current Threshold (W)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.threshold",
+        "valueType": "msg",
+        "x": 1190,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "ac9a426642ac7760",
+        "type": "ui-number-input",
+        "z": "f82c446a524cea29",
+        "group": "ef208181398baea2",
+        "name": "Change Energy Threshold",
+        "label": "Set Energy Threshold (W)",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "100",
+        "max": "10000",
+        "step": "100",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "default",
+        "x": 670,
+        "y": 1260,
+        "wires": [
+            [
+                "def51b4f99d1c333"
+            ]
+        ]
+    },
+    {
+        "id": "5a8355739f16c294",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "Trigger High Energy Alert",
+        "func": "let currentStatus = msg.payload.status;\nlet previousStatus = context.get(\"previousStatus\") || \"Normal\";\n\ncontext.set(\"previousStatus\", currentStatus);\n\nif (currentStatus === \"High\" && previousStatus !== \"High\") {\n    msg.payload = \"Warning! Energy consumption is \"\n        + msg.payload.total_power\n        + \" W, exceeding your threshold of \"\n        + msg.payload.threshold + \" W.\";\n\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1210,
+        "y": 980,
+        "wires": [
+            [
+                "956b30713bed0a4f"
+            ]
+        ]
+    },
+    {
+        "id": "956b30713bed0a4f",
+        "type": "ui-notification",
+        "z": "f82c446a524cea29",
+        "ui": "10ab86441e7ce0a0",
+        "position": "top right",
+        "colorDefault": false,
+        "color": "#c02626",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "Energy Alert",
+        "x": 1450,
+        "y": 980,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "261f73fe3be3be0f",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "Store Energy History",
+        "func": "let history = flow.get(\"energyHistory\") || [];\n\n// Remove old invalid records\nhistory = history.filter(record =>\n    Number.isFinite(record.total_power)\n);\n\n// Prevent invalid readings from being stored\nif (!Number.isFinite(msg.payload.total_power)) {\n    return null;\n}\n\n// Create a new history record\nlet record = {\n    timestamp: new Date(\n        msg.payload.timestamp || Date.now()\n    ).toLocaleString(\"en-MY\", {\n        timeZone: \"Asia/Kuala_Lumpur\"\n    }),\n    refrigerator: msg.payload.refrigerator,\n    television: msg.payload.television,\n    washing_machine: msg.payload.washing_machine,\n    air_conditioner: msg.payload.air_conditioner,\n    total_power: msg.payload.total_power,\n    threshold: msg.payload.threshold,\n    status: msg.payload.status\n};\n\n// Add the latest record\nhistory.unshift(record);\n\n// Keep only the latest 100 records\nif (history.length > 100) {\n    history = history.slice(0, 100);\n}\n\n// Save and display history\nflow.set(\"energyHistory\", history);\n\nmsg.payload = history;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1220,
+        "y": 1040,
+        "wires": [
+            [
+                "71acee5c765ba67c",
+                "f836247675fbc89c"
+            ]
+        ]
+    },
+    {
+        "id": "71acee5c765ba67c",
+        "type": "debug",
+        "z": "f82c446a524cea29",
+        "name": "Energy History Debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "f836247675fbc89c",
+        "type": "ui-table",
+        "z": "f82c446a524cea29",
+        "group": "e02b718e343b93b6",
+        "name": "Energy Consumption History",
+        "label": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "maxrows": "100",
+        "passthru": false,
+        "autocols": false,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [
+            {
+                "title": "Date and Time",
+                "key": "timestamp",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Total Power (W)",
+                "key": "total_power",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "center"
+            },
+            {
+                "title": "Threshold (W)",
+                "key": "threshold",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "center"
+            },
+            {
+                "title": "Status",
+                "key": "status",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "center"
+            }
+        ],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "uniqueKey": "",
+        "className": "",
+        "x": 1500,
+        "y": 1100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2bebbcd97c7450cd",
+        "type": "ui-button",
+        "z": "f82c446a524cea29",
+        "group": "e02b718e343b93b6",
+        "name": "Export Energy History",
+        "label": "Export CSV",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "download",
+        "iconPosition": "left",
+        "payload": "export",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 660,
+        "y": 1360,
+        "wires": [
+            [
+                "793ce0c9955562ea"
+            ]
+        ]
+    },
+    {
+        "id": "793ce0c9955562ea",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "Generate CSV",
+        "func": "let history = flow.get(\"energyHistory\") || [];\n\nif (history.length === 0) {\n    node.warn(\"No history available to export.\");\n    return null;\n}\n\nlet csv = \"Date and Time,Refrigerator (W),Television (W),\"\n        + \"Washing Machine (W),Air Conditioner (W),\"\n        + \"Total Power (W),Threshold (W),Status\\n\";\n\nhistory.forEach(record => {\n    csv += `\"${record.timestamp}\",`\n        + `${record.refrigerator},`\n        + `${record.television},`\n        + `${record.washing_machine},`\n        + `${record.air_conditioner},`\n        + `${record.total_power},`\n        + `${record.threshold},`\n        + `${record.status}\\n`;\n});\n\nmsg.payload = csv;\nmsg.filename = \"energy_history.csv\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 880,
+        "y": 1360,
+        "wires": [
+            [
+                "d4e89f14311a77c1",
+                "9d5f6f4d8f3f48b0"
+            ]
+        ]
+    },
+    {
+        "id": "d4e89f14311a77c1",
+        "type": "debug",
+        "z": "f82c446a524cea29",
+        "name": "CSV Debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1110,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "9d5f6f4d8f3f48b0",
+        "type": "ui-template",
+        "z": "f82c446a524cea29",
+        "group": "",
+        "page": "",
+        "ui": "10ab86441e7ce0a0",
+        "name": "Download CSV",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<script>\nexport default {\n    mounted() {\n        this.$socket.on(\n            \"msg-input:\" + this.id,\n            this.downloadCSV\n        );\n    },\n\n    unmounted() {\n        this.$socket.off(\n            \"msg-input:\" + this.id,\n            this.downloadCSV\n        );\n    },\n\n    methods: {\n        downloadCSV(msg) {\n            if (!msg ||\n                typeof msg.payload !== \"string\") {\n                return;\n            }\n\n            const blob = new Blob(\n                [msg.payload],\n                { type: \"text/csv;charset=utf-8;\" }\n            );\n\n            const url = URL.createObjectURL(blob);\n            const link = document.createElement(\"a\");\n\n            link.href = url;\n            link.download = msg.filename\n                || \"energy_history.csv\";\n\n            document.body.appendChild(link);\n            link.click();\n            document.body.removeChild(link);\n\n            setTimeout(() => {\n                URL.revokeObjectURL(url);\n            }, 1000);\n        }\n    }\n}\n</script>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "widget:ui",
+        "className": "",
+        "x": 1120,
+        "y": 1440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5378dd4b9a5ab18b",
+        "type": "http request",
+        "z": "f82c446a524cea29",
+        "name": "Fetch Energy API",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8000/api/analysis",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 590,
+        "y": 820,
+        "wires": [
+            [
+                "3a71d63e60c4ba94"
+            ]
+        ]
+    },
+    {
+        "id": "3a71d63e60c4ba94",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "format API Data",
+        "func": "// Receive analysed data from Python API\nlet data = msg.payload;\n\n// Check whether the API response is valid\nif (msg.statusCode !== 200 || !data ||\n    !data.raw_readings_w || !data.summary ||\n    !Number.isFinite(data.summary.total_power_w)) {\n    node.warn(\"Unable to receive valid energy data\");\n    return null;\n}\n\n// Convert API data into the existing format\nmsg.payload = {\n    timestamp: data.timestamp,\n    refrigerator: data.raw_readings_w.refrigerator,\n    television: data.raw_readings_w.television,\n    washing_machine: data.raw_readings_w.washing_machine,\n    air_conditioner: data.raw_readings_w.air_conditioner,\n    total_power: data.summary.total_power_w\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 820,
+        "wires": [
+            [
+                "736d93120add8e2e"
+            ]
+        ]
+    },
+    {
+        "id": "ef208181398baea2",
+        "type": "ui-group",
+        "name": "Energy Alerts",
+        "page": "bd001fbfdeeb2852",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "10ab86441e7ce0a0",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false,
+        "allowDebugView": true
+    },
+    {
+        "id": "e02b718e343b93b6",
+        "type": "ui-group",
+        "name": "Consumption History",
+        "page": "bd001fbfdeeb2852",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "bd001fbfdeeb2852",
+        "type": "ui-page",
+        "name": "Alert and History",
+        "ui": "10ab86441e7ce0a0",
+        "path": "/alert-history",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "9105ddeee346f431",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "9105ddeee346f431",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "995876f249fc6152",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.41.0"
+        }
+    }
+]
