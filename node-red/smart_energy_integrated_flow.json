@@ -1,0 +1,1384 @@
+[
+    {
+        "id": "9820b9a2061bd070",
+        "type": "tab",
+        "label": "Smart Energy Monitoring Dashboard",
+        "disabled": false,
+        "info": "Member 3: Live dashboard. One five-second HTTP GET retrieves the analysed reading; the link out shares it with the Alert and History tab.",
+        "env": []
+    },
+    {
+        "id": "f82c446a524cea29",
+        "type": "tab",
+        "label": "CPT316: Alert and History Management",
+        "disabled": false,
+        "info": "Member 4: Receives the same valid reading from the monitoring tab through a link in. Manual test injects are retained for testing only; do not trigger them during live comparison.",
+        "env": []
+    },
+    {
+        "id": "8d1901af6d6476d3",
+        "type": "ui-base",
+        "name": "Smart Energy Monitoring",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false,
+        "allowDebugView": true
+    },
+    {
+        "id": "08e30c9de5d97409",
+        "type": "ui-theme",
+        "name": "Shared Energy Theme",
+        "colors": {
+            "surface": "#14532d",
+            "primary": "#16836b",
+            "bgPage": "#f0f5f3",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d1dfd8"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "16px",
+            "groupGap": "16px",
+            "groupBorderRadius": "12px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "df87e682866a8391",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.41.0"
+        }
+    },
+    {
+        "id": "bd001fbfdeeb2852",
+        "type": "ui-page",
+        "name": "Alert and History",
+        "ui": "8d1901af6d6476d3",
+        "path": "/alert-history",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "08e30c9de5d97409",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "0ea7ccdfdd01fe32",
+        "type": "ui-page",
+        "name": "Monitoring Dashboard",
+        "ui": "8d1901af6d6476d3",
+        "path": "/monitoring",
+        "icon": "dashboard",
+        "layout": "grid",
+        "theme": "08e30c9de5d97409",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "12"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "ef208181398baea2",
+        "type": "ui-group",
+        "name": "Energy Alerts",
+        "page": "bd001fbfdeeb2852",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "e02b718e343b93b6",
+        "type": "ui-group",
+        "name": "Consumption History",
+        "page": "bd001fbfdeeb2852",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "1b9529da11e57b3b",
+        "type": "ui-group",
+        "name": "Energy Overview",
+        "page": "0ea7ccdfdd01fe32",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "c1357d3f60a37480",
+        "type": "ui-group",
+        "name": "Appliance Consumption",
+        "page": "0ea7ccdfdd01fe32",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "47c7aaa16d89dae6",
+        "type": "ui-group",
+        "name": "Consumption History",
+        "page": "0ea7ccdfdd01fe32",
+        "width": "6",
+        "height": "5",
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "07c61c324bace221",
+        "type": "ui-group",
+        "name": "Appliance Comparison",
+        "page": "0ea7ccdfdd01fe32",
+        "width": 6,
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "d145c1f2462cfa23",
+        "type": "inject",
+        "z": "9820b9a2061bd070",
+        "name": "Auto Energy Data",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 90,
+        "y": 40,
+        "wires": [
+            [
+                "7df84bde106457ad"
+            ]
+        ]
+    },
+    {
+        "id": "250b02c97d7c0a15",
+        "type": "debug",
+        "z": "9820b9a2061bd070",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "7df84bde106457ad",
+        "type": "http request",
+        "z": "9820b9a2061bd070",
+        "name": "Fetch the Energy API",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8000/api/analysis",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 310,
+        "y": 80,
+        "wires": [
+            [
+                "c316000000000033"
+            ]
+        ]
+    },
+    {
+        "id": "28f9c9edd5ac5ff4",
+        "type": "function",
+        "z": "9820b9a2061bd070",
+        "name": "Extract Total Power",
+        "func": "let data = msg.payload;\n\nif (!data.summary) {\n    return null;\n}\n\nmsg.payload = data.summary.total_power_w;\nmsg.topic = \"Total Power\";\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 260,
+        "wires": [
+            [
+                "6f5de70ea2939b99",
+                "ed7301836c0e184b"
+            ]
+        ]
+    },
+    {
+        "id": "6f5de70ea2939b99",
+        "type": "ui-text",
+        "z": "9820b9a2061bd070",
+        "group": "1b9529da11e57b3b",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Total Power",
+        "label": "Total Power (W)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1110,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "67f893584d93a8b9",
+        "type": "ui-text",
+        "z": "9820b9a2061bd070",
+        "group": "1b9529da11e57b3b",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Hourly Energy ",
+        "label": "Estimated Hourly Energy (kWh)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.estimates.estimated_hourly_kwh",
+        "valueType": "msg",
+        "x": 850,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "191b490fe15ecf41",
+        "type": "ui-text",
+        "z": "9820b9a2061bd070",
+        "group": "1b9529da11e57b3b",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Hourly Cost",
+        "label": "Estimated Hourly Cost (RM)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.estimates.estimated_hourly_cost_rm",
+        "valueType": "msg",
+        "x": 1130,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "a5d39fa0c8084370",
+        "type": "ui-text",
+        "z": "9820b9a2061bd070",
+        "group": "1b9529da11e57b3b",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "Daily Cost",
+        "label": "Estimated Daily Cost (RM)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.estimates.estimated_daily_cost_rm",
+        "valueType": "msg",
+        "x": 1130,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "bf924db175f13295",
+        "type": "ui-text",
+        "z": "9820b9a2061bd070",
+        "group": "1b9529da11e57b3b",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "Last Updated",
+        "label": "Last Updated",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1130,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "9e8d57bfd6f7549b",
+        "type": "ui-text",
+        "z": "9820b9a2061bd070",
+        "group": "c1357d3f60a37480",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Refrigerator",
+        "label": "Refrigerator (W)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.raw_readings_w.refrigerator",
+        "valueType": "msg",
+        "x": 850,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "919daf7a15bf9ee4",
+        "type": "ui-text",
+        "z": "9820b9a2061bd070",
+        "group": "c1357d3f60a37480",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "TV",
+        "label": "Television (W)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.raw_readings_w.television",
+        "valueType": "msg",
+        "x": 850,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "aa9d8ac67fba325f",
+        "type": "ui-text",
+        "z": "9820b9a2061bd070",
+        "group": "c1357d3f60a37480",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "Washer",
+        "label": "Washing Machine (W)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.raw_readings_w.washing_machine",
+        "valueType": "msg",
+        "x": 850,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "c29a656ab06fb44b",
+        "type": "ui-text",
+        "z": "9820b9a2061bd070",
+        "group": "c1357d3f60a37480",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "AirCon",
+        "label": "Air Conditioner (W)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.raw_readings_w.air_conditioner",
+        "valueType": "msg",
+        "x": 850,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "ed7301836c0e184b",
+        "type": "ui-chart",
+        "z": "9820b9a2061bd070",
+        "group": "47c7aaa16d89dae6",
+        "name": "Consumption History",
+        "label": "Power Consumption Over Time",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Power (W)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#16836b",
+            "#ff0000",
+            "#ff7f0e",
+            "#16836b",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#16836b"
+        ],
+        "gridColorDefault": true,
+        "width": "6",
+        "height": "5",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1120,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "01a3c476a48e6061",
+        "type": "function",
+        "z": "9820b9a2061bd070",
+        "name": "Format Appliance Data",
+        "func": "let data = msg.payload.raw_readings_w;\n\nif (!data) {\n    return null;\n}\n\nmsg.topic = \"Power Consumption\";\n\nmsg.payload = [\n    { appliance: \"Refrigerator\", watts: data.refrigerator },\n    { appliance: \"Television\", watts: data.television },\n    { appliance: \"Washing Machine\", watts: data.washing_machine },\n    { appliance: \"Air Conditioner\", watts: data.air_conditioner }\n];\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 380,
+        "wires": [
+            [
+                "c697b0e7cf255af7"
+            ]
+        ]
+    },
+    {
+        "id": "c697b0e7cf255af7",
+        "type": "ui-chart",
+        "z": "9820b9a2061bd070",
+        "group": "07c61c324bace221",
+        "name": "Appliance Bar",
+        "label": "Power Consumption by Appliance",
+        "order": 1,
+        "chartType": "bar",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Appliance  ",
+        "xAxisProperty": "appliance",
+        "xAxisPropertyType": "property",
+        "xAxisType": "category",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Power (W)",
+        "yAxisProperty": "watts",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#16836b",
+            "#ff0000",
+            "#ff7f0e",
+            "#16836b",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#16836b"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "5",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1120,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c316000000000033",
+        "type": "function",
+        "z": "9820b9a2061bd070",
+        "name": "Validate API Reading",
+        "func": "// Forward only complete, successful API readings to both modules.\nconst data = msg.payload;\nconst keys = [\"refrigerator\", \"television\", \"washing_machine\", \"air_conditioner\"];\nif (msg.statusCode !== 200 || !data || !data.summary ||\n    !Number.isFinite(data.summary.total_power_w) ||\n    !data.raw_readings_w || !data.estimates ||\n    !keys.every(key => Number.isFinite(data.raw_readings_w[key])) ||\n    ![\"estimated_hourly_kwh\", \"estimated_hourly_cost_rm\", \"estimated_daily_cost_rm\"].every(\n        key => Number.isFinite(data.estimates[key]))) {\n    node.warn(\"Unable to receive valid energy data. Check the Python API.\");\n    return null;\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 160,
+        "wires": [
+            [
+                "250b02c97d7c0a15",
+                "28f9c9edd5ac5ff4",
+                "67f893584d93a8b9",
+                "919daf7a15bf9ee4",
+                "9e8d57bfd6f7549b",
+                "aa9d8ac67fba325f",
+                "c29a656ab06fb44b",
+                "01a3c476a48e6061",
+                "c316000000000031",
+                "ecd2d8de61a636b6",
+                "2d062236f8d1f518",
+                "bb062dabe666ae97"
+            ]
+        ]
+    },
+    {
+        "id": "c316000000000031",
+        "type": "link out",
+        "z": "9820b9a2061bd070",
+        "name": "Share Energy Reading",
+        "mode": "link",
+        "links": [
+            "c316000000000032"
+        ],
+        "x": 815,
+        "y": 200,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "b4bb289d0feff8c0",
+        "type": "ui-text",
+        "z": "9820b9a2061bd070",
+        "group": "c1357d3f60a37480",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "name": "Highest Consumption",
+        "label": "Highest Consumption",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 560,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "ecd2d8de61a636b6",
+        "type": "function",
+        "z": "9820b9a2061bd070",
+        "name": "Format Highest Appliance",
+        "func": "const highest = msg.payload.summary.highest_appliance;\n\nconst names = {\n    refrigerator: \"Refrigerator\",\n    television: \"Television\",\n    washing_machine: \"Washing Machine\",\n    air_conditioner: \"Air Conditioner\"\n};\n\nmsg.payload = `${names[highest.name] || highest.name} (${highest.power_w} W)`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 340,
+        "wires": [
+            [
+                "b4bb289d0feff8c0"
+            ]
+        ]
+    },
+    {
+        "id": "2d062236f8d1f518",
+        "type": "function",
+        "z": "9820b9a2061bd070",
+        "name": "Format Date and Time",
+        "func": "\nconst date = new Date(msg.payload.timestamp);\n\nmsg.payload = date.toLocaleString(\"en-MY\", {\n    timeZone: \"Asia/Kuala_Lumpur\",\n    day: \"2-digit\",\n    month: \"2-digit\",\n    year: \"numeric\",\n    hour: \"numeric\",\n    minute: \"2-digit\",\n    second: \"2-digit\",\n    hour12: true\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 880,
+        "y": 660,
+        "wires": [
+            [
+                "bf924db175f13295"
+            ]
+        ]
+    },
+    {
+        "id": "bb062dabe666ae97",
+        "type": "function",
+        "z": "9820b9a2061bd070",
+        "name": "Fomat Energy Cost",
+        "func": "const estimates = msg.payload.estimates;\n\nreturn {\n    payload: {\n        estimates: {\n            estimated_hourly_cost_rm:\n                Number(estimates.estimated_hourly_cost_rm).toFixed(2),\n            estimated_daily_cost_rm:\n                Number(estimates.estimated_daily_cost_rm).toFixed(2)\n        }\n    }\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 870,
+        "y": 560,
+        "wires": [
+            [
+                "191b490fe15ecf41",
+                "a5d39fa0c8084370"
+            ]
+        ]
+    },
+    {
+        "id": "1d7c1754378dfe72",
+        "type": "inject",
+        "z": "f82c446a524cea29",
+        "name": "Test Energy Data",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{     \"refrigerator\": 150,     \"television\": 100,     \"washing_machine\": 800,     \"air_conditioner\": 1200,     \"total_power\": 2250 }",
+        "payloadType": "json",
+        "x": 660,
+        "y": 920,
+        "wires": [
+            [
+                "736d93120add8e2e"
+            ]
+        ]
+    },
+    {
+        "id": "736d93120add8e2e",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "Check Energy Threshold",
+        "func": "let power = msg.payload.total_power;\nlet threshold = flow.get(\"energyThreshold\") ?? 2000;\n\nif (power > threshold) {\n    msg.payload.status = \"High\";\n    msg.payload.alert = \"Warning: High energy consumption!\";\n} else {\n    msg.payload.status = \"Normal\";\n    msg.payload.alert = \"Energy consumption is normal.\";\n}\n\nmsg.payload.threshold = threshold;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 930,
+        "y": 920,
+        "wires": [
+            [
+                "ab2b09965ea4e050",
+                "8e195e67a7fe85dd",
+                "51addcd0e3bc92d3",
+                "4cf2458d86e4e23a",
+                "5b8766ae6fd1aace",
+                "5a8355739f16c294",
+                "261f73fe3be3be0f"
+            ]
+        ]
+    },
+    {
+        "id": "ab2b09965ea4e050",
+        "type": "debug",
+        "z": "f82c446a524cea29",
+        "name": "Energy Debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1140,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "de3a73f51c5ee63a",
+        "type": "inject",
+        "z": "f82c446a524cea29",
+        "name": "Test Normal Energy",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{     \"refrigerator\": 100,     \"television\": 80,     \"washing_machine\": 400,     \"air_conditioner\": 900,     \"total_power\": 1480 }",
+        "payloadType": "json",
+        "x": 650,
+        "y": 1000,
+        "wires": [
+            [
+                "736d93120add8e2e"
+            ]
+        ]
+    },
+    {
+        "id": "583c9e7fa46c7e5c",
+        "type": "inject",
+        "z": "f82c446a524cea29",
+        "name": "Set Energy Threshold",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1800",
+        "payloadType": "num",
+        "x": 680,
+        "y": 1200,
+        "wires": [
+            [
+                "def51b4f99d1c333"
+            ]
+        ]
+    },
+    {
+        "id": "def51b4f99d1c333",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "Update Energy Threshold",
+        "func": "let threshold = Number(msg.payload);\n\nif (!Number.isFinite(threshold) || threshold <= 0) {\n    node.warn(\"Invalid energy threshold.\");\n    return null;\n}\n\nflow.set(\"energyThreshold\", threshold);\n\nmsg.payload = \"Energy threshold updated to \"\n    + threshold + \" W\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 1200,
+        "wires": [
+            [
+                "ab2b09965ea4e050"
+            ]
+        ]
+    },
+    {
+        "id": "8e195e67a7fe85dd",
+        "type": "ui-text",
+        "z": "f82c446a524cea29",
+        "group": "ef208181398baea2",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Energy Consumption Status",
+        "label": "Consumption Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.status",
+        "valueType": "msg",
+        "x": 1180,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "51addcd0e3bc92d3",
+        "type": "ui-text",
+        "z": "f82c446a524cea29",
+        "group": "ef208181398baea2",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Current Power",
+        "label": "Current Power (W)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.total_power",
+        "valueType": "msg",
+        "x": 1180,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "5b8766ae6fd1aace",
+        "type": "ui-text",
+        "z": "f82c446a524cea29",
+        "group": "ef208181398baea2",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "Energy Warning",
+        "label": "Alert Message",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload.alert",
+        "valueType": "msg",
+        "x": 1200,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "4cf2458d86e4e23a",
+        "type": "ui-text",
+        "z": "f82c446a524cea29",
+        "group": "ef208181398baea2",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Current Threshold",
+        "label": "Current Threshold (W)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.threshold",
+        "valueType": "msg",
+        "x": 1190,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "ac9a426642ac7760",
+        "type": "ui-number-input",
+        "z": "f82c446a524cea29",
+        "group": "ef208181398baea2",
+        "name": "Change Energy Threshold",
+        "label": "Set Energy Threshold (W)",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "100",
+        "max": "10000",
+        "step": "100",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "default",
+        "x": 670,
+        "y": 1260,
+        "wires": [
+            [
+                "def51b4f99d1c333"
+            ]
+        ]
+    },
+    {
+        "id": "5a8355739f16c294",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "Trigger High Energy Alert",
+        "func": "let currentStatus = msg.payload.status;\nlet previousStatus = context.get(\"previousStatus\") || \"Normal\";\n\ncontext.set(\"previousStatus\", currentStatus);\n\nif (currentStatus === \"High\" && previousStatus !== \"High\") {\n    msg.payload = \"Warning! Energy consumption is \"\n        + msg.payload.total_power\n        + \" W, exceeding your threshold of \"\n        + msg.payload.threshold + \" W.\";\n\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1210,
+        "y": 980,
+        "wires": [
+            [
+                "956b30713bed0a4f"
+            ]
+        ]
+    },
+    {
+        "id": "956b30713bed0a4f",
+        "type": "ui-notification",
+        "z": "f82c446a524cea29",
+        "ui": "8d1901af6d6476d3",
+        "position": "top right",
+        "colorDefault": false,
+        "color": "#c02626",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "Energy Alert",
+        "x": 1450,
+        "y": 980,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "261f73fe3be3be0f",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "Store Energy History",
+        "func": "let history = flow.get(\"energyHistory\") || [];\n\n// Remove old invalid records\nhistory = history.filter(record =>\n    Number.isFinite(record.total_power)\n);\n\n// Prevent invalid readings from being stored\nif (!Number.isFinite(msg.payload.total_power)) {\n    return null;\n}\n\n// Create a new history record\nlet record = {\n    timestamp: new Date(\n        msg.payload.timestamp || Date.now()\n    ).toLocaleString(\"en-MY\", {\n        timeZone: \"Asia/Kuala_Lumpur\"\n    }),\n    refrigerator: msg.payload.refrigerator,\n    television: msg.payload.television,\n    washing_machine: msg.payload.washing_machine,\n    air_conditioner: msg.payload.air_conditioner,\n    total_power: msg.payload.total_power,\n    threshold: msg.payload.threshold,\n    status: msg.payload.status\n};\n\n// Add the latest record\nhistory.unshift(record);\n\n// Keep only the latest 100 records\nif (history.length > 100) {\n    history = history.slice(0, 100);\n}\n\n// Save and display history\nflow.set(\"energyHistory\", history);\n\nmsg.payload = history;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1220,
+        "y": 1040,
+        "wires": [
+            [
+                "71acee5c765ba67c",
+                "f836247675fbc89c"
+            ]
+        ]
+    },
+    {
+        "id": "71acee5c765ba67c",
+        "type": "debug",
+        "z": "f82c446a524cea29",
+        "name": "Energy History Debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "f836247675fbc89c",
+        "type": "ui-table",
+        "z": "f82c446a524cea29",
+        "group": "e02b718e343b93b6",
+        "name": "Energy Consumption History",
+        "label": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "maxrows": "100",
+        "passthru": false,
+        "autocols": false,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [
+            {
+                "title": "Date and Time",
+                "key": "timestamp",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Total Power (W)",
+                "key": "total_power",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "center"
+            },
+            {
+                "title": "Threshold (W)",
+                "key": "threshold",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "center"
+            },
+            {
+                "title": "Status",
+                "key": "status",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "center"
+            }
+        ],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "uniqueKey": "",
+        "className": "",
+        "x": 1500,
+        "y": 1100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2bebbcd97c7450cd",
+        "type": "ui-button",
+        "z": "f82c446a524cea29",
+        "group": "e02b718e343b93b6",
+        "name": "Export Energy History",
+        "label": "Export CSV",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "download",
+        "iconPosition": "left",
+        "payload": "export",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 660,
+        "y": 1360,
+        "wires": [
+            [
+                "793ce0c9955562ea"
+            ]
+        ]
+    },
+    {
+        "id": "793ce0c9955562ea",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "Generate CSV",
+        "func": "let history = flow.get(\"energyHistory\") || [];\n\nif (history.length === 0) {\n    node.warn(\"No history available to export.\");\n    return null;\n}\n\nlet csv = \"Date and Time,Refrigerator (W),Television (W),\"\n        + \"Washing Machine (W),Air Conditioner (W),\"\n        + \"Total Power (W),Threshold (W),Status\\n\";\n\nhistory.forEach(record => {\n    csv += `\"${record.timestamp}\",`\n        + `${record.refrigerator},`\n        + `${record.television},`\n        + `${record.washing_machine},`\n        + `${record.air_conditioner},`\n        + `${record.total_power},`\n        + `${record.threshold},`\n        + `${record.status}\\n`;\n});\n\nmsg.payload = csv;\nmsg.filename = \"energy_history.csv\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 880,
+        "y": 1360,
+        "wires": [
+            [
+                "d4e89f14311a77c1",
+                "9d5f6f4d8f3f48b0"
+            ]
+        ]
+    },
+    {
+        "id": "d4e89f14311a77c1",
+        "type": "debug",
+        "z": "f82c446a524cea29",
+        "name": "CSV Debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1110,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "9d5f6f4d8f3f48b0",
+        "type": "ui-template",
+        "z": "f82c446a524cea29",
+        "group": "",
+        "page": "",
+        "ui": "8d1901af6d6476d3",
+        "name": "Download CSV",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<script>\nexport default {\n    mounted() {\n        this.$socket.on(\n            \"msg-input:\" + this.id,\n            this.downloadCSV\n        );\n    },\n\n    unmounted() {\n        this.$socket.off(\n            \"msg-input:\" + this.id,\n            this.downloadCSV\n        );\n    },\n\n    methods: {\n        downloadCSV(msg) {\n            if (!msg ||\n                typeof msg.payload !== \"string\") {\n                return;\n            }\n\n            const blob = new Blob(\n                [msg.payload],\n                { type: \"text/csv;charset=utf-8;\" }\n            );\n\n            const url = URL.createObjectURL(blob);\n            const link = document.createElement(\"a\");\n\n            link.href = url;\n            link.download = msg.filename\n                || \"energy_history.csv\";\n\n            document.body.appendChild(link);\n            link.click();\n            document.body.removeChild(link);\n\n            setTimeout(() => {\n                URL.revokeObjectURL(url);\n            }, 1000);\n        }\n    }\n}\n</script>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "widget:ui",
+        "className": "",
+        "x": 1120,
+        "y": 1440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3a71d63e60c4ba94",
+        "type": "function",
+        "z": "f82c446a524cea29",
+        "name": "format API Data",
+        "func": "// Receive analysed data from Python API\nlet data = msg.payload;\n\n// Check whether the API response is valid\nif (msg.statusCode !== 200 || !data ||\n    !data.raw_readings_w || !data.summary ||\n    !Number.isFinite(data.summary.total_power_w)) {\n    node.warn(\"Unable to receive valid energy data\");\n    return null;\n}\n\n// Convert API data into the existing format\nmsg.payload = {\n    timestamp: data.timestamp,\n    refrigerator: data.raw_readings_w.refrigerator,\n    television: data.raw_readings_w.television,\n    washing_machine: data.raw_readings_w.washing_machine,\n    air_conditioner: data.raw_readings_w.air_conditioner,\n    total_power: data.summary.total_power_w\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 820,
+        "wires": [
+            [
+                "736d93120add8e2e"
+            ]
+        ]
+    },
+    {
+        "id": "c316000000000032",
+        "type": "link in",
+        "z": "f82c446a524cea29",
+        "name": "Receive Shared Energy Reading",
+        "links": [
+            "c316000000000031"
+        ],
+        "x": 555,
+        "y": 820,
+        "wires": [
+            [
+                "3a71d63e60c4ba94"
+            ]
+        ],
+        "l": true
+    }
+]
